@@ -33,27 +33,92 @@
   <!-- Page Header -->
   <section class="section">
     <div class="section-header">
-      <h1 class="section-title gradient-text">CYBERSECURITY PROJECTS</h1>
-      <p class="section-subtitle">Hands-on Labs, CTF Machine Walkthroughs & Security Tools</p>
+      <h1 class="section-title gradient-text">CYBERSECURITY & DEVELOPMENT PROJECTS</h1>
+      <p class="section-subtitle">Security Labs, CTF Training, Digital Forensics & Practical Software</p>
     </div>
 
     <div class="projects-grid">
+
+      <div class="glass-card project-card">
+        <div class="project-header">
+          <div>
+            <span class="muted-text" style="font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase;">BUSINESS SOFTWARE / FULL-STACK</span>
+            <h3 class="project-title green-text" style="margin-top: 4px;">BlissCore — Business Management System</h3>
+          </div>
+          <span class="badge badge-active">IN DEVELOPMENT</span>
+        </div>
+        <p class="project-desc">A sales and business management application built for hardware retail operations. It supports customer records, sales entry, credit tracking and backups, with ongoing improvements to reporting and record security.</p>
+        <div class="code-block"># Project overview
+→ Backend: Python / Flask
+→ Frontend: HTML, CSS, vanilla JavaScript
+→ Storage: Excel-based records and backups</div>
+        <div class="tag-list" style="margin-bottom: 1.25rem;">
+          <span class="tag">Python</span>
+          <span class="tag">Flask</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">Excel</span>
+          <span class="tag">Git</span>
+        </div>
+
+      </div>
+
+      <div class="glass-card project-card">
+        <div class="project-header">
+          <div>
+            <span class="muted-text" style="font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase;">CLOUD / PERSONAL INFRASTRUCTURE</span>
+            <h3 class="project-title green-text" style="margin-top: 4px;">BASE ALPHA — Personal Control Center</h3>
+          </div>
+          <span class="badge badge-active">LOCAL PROTOTYPE</span>
+        </div>
+        <p class="project-desc">An independent, responsive control center for managing personal workflows, connections and future assistant capabilities. The local prototype includes a Cloudflare Worker backend, D1 persistence, simulated owner access and audit records.</p>
+        <div class="code-block"># Project overview
+→ Cloudflare Workers + D1
+→ Responsive dashboard
+→ Owner authorization and audit logging</div>
+        <div class="tag-list" style="margin-bottom: 1.25rem;">
+          <span class="tag">Cloudflare</span>
+          <span class="tag">D1</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">Access Control</span>
+        </div>
+      </div>
+
+      <div class="glass-card project-card">
+        <div class="project-header">
+          <div>
+            <span class="muted-text" style="font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase;">DIGITAL FORENSICS / ACADEMIC</span>
+            <h3 class="project-title green-text" style="margin-top: 4px;">Digital Forensic Investigation Lab</h3>
+          </div>
+          <span class="badge badge-active">COURSEWORK</span>
+        </div>
+        <p class="project-desc">Academic forensic investigation involving disk image verification, file-system analysis, user and browser artifacts, file recovery and documented evidence handling. Findings were organized into a structured investigation report.</p>
+        <div class="code-block"># Project overview
+→ RAW and E01 disk images
+→ Autopsy and SHA-256 verification
+→ Evidence documentation and reporting</div>
+        <div class="tag-list" style="margin-bottom: 1.25rem;">
+          <span class="tag">Autopsy</span>
+          <span class="tag">Digital Forensics</span>
+          <span class="tag">Hashing</span>
+          <span class="tag">Evidence Analysis</span>
+        </div>
+      </div>
 
       <!-- PROJECT CARD 1 — HTB (EXACT TASK 2 SPECIFICATION) -->
       <div class="glass-card project-card">
         <div class="project-header">
           <div>
             <span class="muted-text" style="font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase;">CTF / PENETRATION TESTING</span>
-            <h3 class="project-title green-text" style="margin-top: 4px;">Hack The Box — Starting Point</h3>
+            <h3 class="project-title green-text" style="margin-top: 4px;">Hack The Box — Practical Training</h3>
           </div>
           <span class="badge badge-active">ACTIVE</span>
         </div>
 
         <p class="project-desc">
-          Actively completing Hack The Box Starting Point machines — learning real-world penetration testing techniques including network scanning, service enumeration, and exploiting misconfigurations.
+          15+ Hack The Box completions, developing practical penetration testing skills through authorized labs, including network scanning, service enumeration and analyzing misconfigurations.
         </p>
 
-        <div class="code-block"># Machines completed
+        <div class="code-block"># Earlier machine examples
 → MEOW — nmap recon → Telnet → root no password
 → FAWN — nmap recon → FTP anonymous login → flag
 → Tools: nmap, telnet, ftp, openvpn
@@ -78,13 +143,13 @@
         <div class="project-header">
           <div>
             <span class="muted-text" style="font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase;">WARGAME / LINUX SECURITY</span>
-            <h3 class="project-title green-text" style="margin-top: 4px;">OverTheWire Bandit (Levels 0-11)</h3>
+            <h3 class="project-title green-text" style="margin-top: 4px;">OverTheWire Bandit — Linux Wargame</h3>
           </div>
-          <span class="badge badge-active">COMPLETED 11/34</span>
+          <span class="badge badge-active">20+ LEVELS</span>
         </div>
 
         <p class="project-desc">
-          Practical Linux wargame challenges focusing on file system traversal, decoding SSH keys, hidden file extraction, Base64 & ROT13 decoding, and system privilege boundaries.
+          Completed 20+ levels of the OverTheWire Bandit wargame, gaining hands-on experience with Linux command-line navigation, file permissions, SSH, decoding and privilege boundaries.
         </p>
 
         <div class="code-block"># Key Learned Commands & Concepts
@@ -134,7 +199,7 @@ $ base64 -d & tr 'A-Za-z' 'N-ZA-Mn-za-m'</div>
         </div>
 
         <div class="project-footer">
-          <a href="https://github.com/M-Nafees-Cyber" target="_blank" rel="noopener" class="project-link">→ → GitHub Profile</a>
+          <a href="https://github.com/M-Nafees-Cyber" target="_blank" rel="noopener" class="project-link">→ GitHub Profile</a>
         </div>
       </div>
 
@@ -170,9 +235,7 @@ $ base64 -d & tr 'A-Za-z' 'N-ZA-Mn-za-m'</div>
         <div class="project-footer">
           <a href="blog.html" class="project-link" data-post-id="zara">→ Read ZARA Journey</a>
         </div>
-      </diív>
-
-    </div>
+      </div>
 
       <!-- PROJECT CARD 5 — KALI OPERATOR STATION -->
       <div class="glass-card project-card project-card-wide">
@@ -204,6 +267,7 @@ $ base64 -d & tr 'A-Za-z' 'N-ZA-Mn-za-m'</div>
           <span class="tag">Dual Boot</span>
         </div>
       </div>
+    </div>
   </section>
 
   <!-- Footer -->
