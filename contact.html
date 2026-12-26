@@ -87,29 +87,14 @@
       <div class="glass-card">
         <h3 class="green-text" style="font-size: 1.3rem; margin-bottom: 1.5rem;">💬 Transmit Message</h3>
 
-        <form class="contact-form" onsubmit="event.preventDefault(); alert('Message transmitted successfully! Mohamed will respond shortly.');">
-          <div class="form-group">
-            <label class="form-label">YOUR NAME / OPERATOR ALIAS</label>
-            <input type="text" class="form-input" placeholder="e.g., MR.Robot" required>
-          </div>
+        <p id="email-draft-note" class="muted-text" style="line-height: 1.7; margin-bottom: 1.5rem;">
+          Open a draft in your default email app to get in touch. Review your message and select Send in your email app.
+          If no email app is configured, copy the primary email address shown on this page.
+        </p>
 
-          <div class="form-group">
-            <label class="form-label">EMAIL ADDRESS</label>
-            <input type="email" class="form-input" placeholder="e.g., mr.robot@security.io" required>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">SUBJECT</label>
-            <input type="text" class="form-input" placeholder="e.g., SOC Internship Opportunity / CTF Team" required>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">ENCRYPTED MESSAGE BODY</label>
-            <textarea class="form-textarea" placeholder="Type your message here..." required></textarea>
-          </div>
-
-          <button type="submit" class="btn btn-primary" style="width: 100%;">⚡ Transmit Signal</button>
-        </form>
+        <a href="mailto:nafeezasnfs@gmail.com?subject=Portfolio%20Inquiry" class="btn btn-primary" style="width: 100%; box-sizing: border-box;" aria-describedby="email-draft-note">
+          ✉️ Open email draft
+        </a>
       </div>
 
     </div>
