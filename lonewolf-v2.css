@@ -138,3 +138,17 @@ body.legacy-page{background:var(--bg)!important;color:var(--text);font:16px/1.65
 
 
 .legacy-page .project-header{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.legacy-page .project-header>div{width:100%;flex:auto}.legacy-page .project-card{min-width:0}.legacy-page .skill-info>span:first-child{min-width:0;overflow-wrap:anywhere}.legacy-page .contact-info-card>div:not(.contact-icon){overflow-wrap:anywhere}
+
+/* Dedicated page navigation and compact homepage directory. */
+.home-directory{padding-top:24px;padding-bottom:48px}
+.home-directory h2{font-size:clamp(1.6rem,3vw,2.1rem);margin:6px 0 18px}
+.directory-links{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.directory-links a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:56px;padding:12px 16px;border:1px solid var(--line);border-radius:6px;background:var(--panel);font-weight:650}
+.directory-links a:hover{border-color:var(--accent);color:var(--accent)}
+.directory-links span{color:var(--accent)}
+#projects .section-top h1{font:750 clamp(1.9rem,4vw,3rem)/1.14 var(--sans);margin:8px 0;letter-spacing:-.045em}
+#project-grid .project-detail{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+#project-grid .project-detail .code-block{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.55}
+#project-grid .project-detail .tag-list{margin-top:12px}
+.legacy-page #journey,.legacy-page #skills{padding-top:20px}
+@media(max-width:760px){.directory-links{grid-template-columns:repeat(2,minmax(0,1fr))}}

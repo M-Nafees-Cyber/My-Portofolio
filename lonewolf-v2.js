@@ -61,25 +61,36 @@
    if(count)count.textContent=shown+' of '+cards.length+' projects';
  }
  filters.forEach(btn=>btn.addEventListener('click',()=>setFilter(btn.dataset.filter)));
- if(count)setFilter('featured');
- function updateNav(){if(!count)return;let hash=location.hash||'#home';if(hash.startsWith('#project-'))hash='#projects';if(hash==='#terrain')hash='#home';document.querySelectorAll('.navlinks a').forEach(a=>{let active=a.getAttribute('href')===hash;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}
- window.addEventListener('hashchange',updateNav);updateNav();
- if(location.hash.startsWith('#project-')){let target=document.getElementById(location.hash.slice(1));if(target&&target.classList.contains('project-card')){setFilter('all');target.querySelector('details').open=true}}
+ if(count)setFilter('all');
+ // Preserve old links from the previous single-page release.
+ const oldPageRoutes={'#projects':'projects.html','#skills':'skills.html','#journey':'about.html','#reports':'blog.html','#contact':'contact.html'};
+ const homePage=document.body.classList.contains('home-page');
+ function followHash(){
+   let hash=location.hash;
+   if(homePage&&(oldPageRoutes[hash]||hash.startsWith('#project-'))){
+     location.replace(oldPageRoutes[hash]||'projects.html'+hash);return;
+   }
+   if(hash.startsWith('#project-')){
+     const target=document.getElementById(hash.slice(1));
+     if(target?.classList.contains('project-card')){setFilter('all');target.querySelector('details').open=true;target.scrollIntoView({block:'start'});}
+   }
+ }
+ window.addEventListener('hashchange',followHash);followHash();
  const dialog=document.getElementById('command-dialog'), open=document.getElementById('command-open'), close=document.getElementById('command-close'), field=document.getElementById('command-input'), results=document.getElementById('command-results'), resultCount=document.getElementById('command-count');
  const items=[
- {label:'Home',desc:'Introduction / homepage',kind:'Section',href:'#home',keywords:'portfolio lonewolf nafees'},
- {label:'Signal terrain',desc:'Our digital landscape and future assistant space',kind:'Section',href:'#terrain',keywords:'wave dots matrix visual assistant guide'},
- {label:'Projects',desc:'Browse selected work and filter all eight projects',kind:'Section',href:'#projects',keywords:'portfolio project case study work'},
- {label:'Skills',desc:'Tools, technologies and practical security',kind:'Section',href:'#skills',keywords:'soc security python linux digital forensics autopsy wireshark network skills'},
- {label:'Career timeline',desc:'Education, qualifications and experience',kind:'Section',href:'#journey',keywords:'about degree job education employment'},
- {label:'Field reports',desc:'Security articles and learning notes',kind:'Section',href:'#reports',keywords:'blog articles writing passwords passphrase security password hacker'},
- {label:'Contact',desc:'Internships, collaboration and contact options',kind:'Section',href:'#contact',keywords:'email job recruiter'},
+ {label:'Home',desc:'Introduction / homepage',kind:'Page',href:'index.html',keywords:'portfolio lonewolf nafees'},
+ {label:'Signal terrain',desc:'Our digital landscape and future assistant space',kind:'Page',href:'index.html#terrain',keywords:'wave dots matrix visual assistant guide'},
+ {label:'Projects',desc:'Browse selected work and filter all eight projects',kind:'Page',href:'projects.html',keywords:'portfolio project case study work'},
+ {label:'Skills',desc:'Tools, technologies and practical security',kind:'Page',href:'skills.html',keywords:'soc security python linux digital forensics autopsy wireshark network skills'},
+ {label:'Career timeline',desc:'Education, qualifications and experience',kind:'Page',href:'about.html#journey',keywords:'about degree job education employment'},
+ {label:'Field reports',desc:'Security articles and learning notes',kind:'Page',href:'blog.html',keywords:'blog articles writing passwords passphrase security password hacker'},
+ {label:'Contact',desc:'Internships, collaboration and contact options',kind:'Page',href:'contact.html',keywords:'email job recruiter'},
  {label:'Download CV',desc:'Open the current public CV',kind:'File',href:'Assests/Nafees_Nazar_CV.pdf',keywords:'resume pdf curriculum vitae'},
  {label:'Full profile',desc:'Detailed biography and professional experience',kind:'Page',href:'about.html',keywords:'about education experience'},
  {label:'Contact email',desc:'Open the contact page and prepare an email',kind:'Page',href:'contact.html',keywords:'contact email recruiter'},
  {label:'Password security article',desc:'Read the published field report',kind:'Page',href:'episode-1.html',keywords:'password passphrase cyber security article blog'},
  {label:'Appearance',desc:'Change accent, light/dark mode or effects',kind:'Action',action:'appearance',keywords:'theme color settings motion lite personal'},
- ...[{"label": "BlissCore", "desc": "Sales, customer credit and backup workflows for a retail business, built with Python and Flask.", "kind": "Project", "href": "#project-blisscore", "keywords": " Python  Flask  Excel  development programming software", "project": true}, {"label": "Wireshark Analysis", "desc": "Packet inspection, protocol analysis and investigation of suspicious network activity in lab captures.", "kind": "Project", "href": "#project-wireshark", "keywords": " Wireshark  PCAP  TCP/IP  security digital forensics investigation defense blue team", "project": true}, {"label": "BASE ALPHA", "desc": "Independent control center with a local Worker backend, persistent settings and owner-access prototype.", "kind": "Project", "href": "#project-base-alpha", "keywords": " Cloudflare  D1  Access control  development programming software", "project": true}, {"label": "Digital Forensic Investigation", "desc": "Disk imaging, integrity checks, file-system examination and evidence reporting.", "kind": "Project", "href": "#project-forensics", "keywords": " Autopsy  SHA-256  RAW / E01  security digital forensics investigation defense blue team", "project": true}, {"label": "Hack The Box", "desc": "Hands-on security exercises and structured service analysis in authorized Hack The Box labs.", "kind": "Project", "href": "#project-htb", "keywords": " HTB  Nmap  Kali  linux ctf lab challenges", "project": true}, {"label": "OverTheWire Bandit", "desc": "Command-line problem solving, permissions, encoding and access boundaries.", "kind": "Project", "href": "#project-bandit", "keywords": " Linux CLI  SSH  Bash  linux ctf lab challenges", "project": true}, {"label": "Project ZARA", "desc": "Personal Python-based assistant concept for local automation and daily tasks.", "kind": "Project", "href": "#project-zara", "keywords": " Python  Automation  Local AI  development programming software", "project": true}, {"label": "Kali Operator Station", "desc": "Configured a dual-boot Linux security workstation and study environment.", "kind": "Project", "href": "#project-kali", "keywords": " Kali Linux  ZSH  Conky  linux ctf lab challenges", "project": true}]
+ ...[{"label": "BlissCore", "desc": "Sales, customer credit and backup workflows for a retail business, built with Python and Flask.", "kind": "Project", "href": "projects.html#project-blisscore", "keywords": " Python  Flask  Excel  development programming software", "project": true}, {"label": "Wireshark Analysis", "desc": "Packet inspection, protocol analysis and investigation of suspicious network activity in lab captures.", "kind": "Project", "href": "projects.html#project-wireshark", "keywords": " Wireshark  PCAP  TCP/IP  security digital forensics investigation defense blue team", "project": true}, {"label": "BASE ALPHA", "desc": "Independent control center with a local Worker backend, persistent settings and owner-access prototype.", "kind": "Project", "href": "projects.html#project-base-alpha", "keywords": " Cloudflare  D1  Access control  development programming software", "project": true}, {"label": "Digital Forensic Investigation", "desc": "Disk imaging, integrity checks, file-system examination and evidence reporting.", "kind": "Project", "href": "projects.html#project-forensics", "keywords": " Autopsy  SHA-256  RAW / E01  security digital forensics investigation defense blue team", "project": true}, {"label": "Hack The Box", "desc": "Hands-on security exercises and structured service analysis in authorized Hack The Box labs.", "kind": "Project", "href": "projects.html#project-htb", "keywords": " HTB  Nmap  Kali  linux ctf lab challenges", "project": true}, {"label": "OverTheWire Bandit", "desc": "Command-line problem solving, permissions, encoding and access boundaries.", "kind": "Project", "href": "projects.html#project-bandit", "keywords": " Linux CLI  SSH  Bash  linux ctf lab challenges", "project": true}, {"label": "Project ZARA", "desc": "Personal Python-based assistant concept for local automation and daily tasks.", "kind": "Project", "href": "projects.html#project-zara", "keywords": " Python  Automation  Local AI  development programming software", "project": true}, {"label": "Kali Operator Station", "desc": "Configured a dual-boot Linux security workstation and study environment.", "kind": "Project", "href": "projects.html#project-kali", "keywords": " Kali Linux  ZSH  Conky  linux ctf lab challenges", "project": true}]
  ];
  let current=[];
  function search(){
@@ -94,10 +105,18 @@
  function navigate(item){
    dialog.close();
    if(item.action==='appearance'){const toggle=document.getElementById('appearance-toggle');if(toggle.getAttribute('aria-expanded')!=='true')toggle.click();toggle.focus();return}
-   if(item.href?.startsWith('#')&&!count){location.href='index.html'+item.href;return}
-   if(item.project){setFilter('all');let card=document.querySelector(item.href);card.querySelector('details').open=true;location.hash=item.href;card.scrollIntoView({block:'start'});card.focus({preventScroll:true});return}
-   if(item.href.startsWith('#')){location.hash=item.href;const target=document.querySelector(item.href);target.setAttribute('tabindex','-1');target.scrollIntoView({block:'start'});target.focus({preventScroll:true});return}
-   location.href=item.href;
+   const destination=new URL(item.href,location.href);
+   const here=new URL(location.href);
+   if(destination.pathname!==here.pathname){location.href=destination.href;return}
+   if(destination.hash){
+     const target=document.getElementById(destination.hash.slice(1));
+     if(target){
+       if(item.project){setFilter('all');target.querySelector('details').open=true}
+       location.hash=destination.hash;
+       target.setAttribute('tabindex','-1');target.scrollIntoView({block:'start'});target.focus({preventScroll:true});return;
+     }
+   }
+   location.href=destination.href;
  }
  open.addEventListener('click',show);document.getElementById('terrain-search')?.addEventListener('click',show);close.addEventListener('click',()=>dialog.close());field.addEventListener('input',search);
  
