@@ -1,268 +1,10 @@
-/*
-  LONEWOLF Portfolio Interactive Script
-  - Animated Particle Background
-  - Terminal Typewriter Shell Effect
-  - Scroll Animations (IntersectionObserver)
-  - Blog Filtering System
-  - Blog Post Reader Modal
-  - Mobile Menu Navigation
-*/
-
-document.addEventListener('DOMContentLoaded', () => {
-  initParticleCanvas();
-  initNavbar();
-  initTypewriter();
-  initScrollAnimations();
-  initBlogFilters();
-  initBlogModals();
-  initArticleLikeButton();
-});
-
-/* -------------------------------------------------------------
-   1. Animated Background Canvas (Particle Network Matrix)
-------------------------------------------------------------- */
-/* -------------------------------------------------------------
-1. Animated Background Canvas (Particle Network Matrix)
-------------------------------------------------------------- */
-/* -------------------------------------------------------------
-1. Animated / Static Background Canvas (Particle Network Matrix)
-------------------------------------------------------------- */
-function initParticleCanvas() {
-  const canvas = document.createElement('canvas');
-  canvas.id = 'bg-canvas';
-  document.body.prepend(canvas);
-
-  const ctx = canvas.getContext('2d');
-  let width = canvas.width = window.innerWidth;
-  let height = canvas.height = window.innerHeight;
-
-  const isMobile = width < 768;
-  const particleCount = isMobile ? 30 : 75;
-
-  const particles = [];
-  for (let i = 0; i < particleCount; i++) {
-    particles.push({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.4,
-      vy: (Math.random() - 0.5) * 0.4,
-      radius: Math.random() * 1.8 + 0.8,
-      alpha: Math.random() * 0.5 + 0.2
-    });
-  }
-
-  function drawFrame() {
-    ctx.clearRect(0, 0, width, height);
-
-    // Draw connections
-    const maxDist = isMobile ? 90 : 130;
-    for (let i = 0; i < particles.length; i++) {
-      for (let j = i + 1; j < particles.length; j++) {
-        const dx = particles[i].x - particles[j].x;
-        const dy = particles[i].y - particles[j].y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-
-        if (dist < maxDist) {
-          ctx.beginPath();
-          ctx.moveTo(particles[i].x, particles[i].y);
-          ctx.lineTo(particles[j].x, particles[j].y);
-          ctx.strokeStyle = `rgba(0, 255, 65, ${0.12 * (1 - dist / maxDist)})`;
-          ctx.lineWidth = 0.5;
-          ctx.stroke();
-        }
-      }
-    }
-
-    // Draw particles
-    particles.forEach(p => {
-      // If desktop, update positions
-      if (!isMobile) {
-        p.x += p.vx;
-        p.y += p.vy;
-        if (p.x < 0 || p.x > width) p.vx *= -1;
-        if (p.y < 0 || p.y > height) p.vy *= -1;
-      }
-
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(0, 255, 65, ${p.alpha})`;
-      ctx.shadowBlur = isMobile ? 4 : 8;
-      ctx.shadowColor = '#00FF41';
-      ctx.fill();
-    });
-  }
-
-  drawFrame();
-
-  // If mobile, render once statically (zero CPU drain during scroll)
-  if (isMobile) {
-    window.addEventListener('resize', () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-      drawFrame();
-    });
-    return;
-  }
-
-  // If desktop, run continuous 60fps animation loop
-  function render() {
-    drawFrame();
-    requestAnimationFrame(render);
-  }
-  render();
-
-  window.addEventListener('resize', () => {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
-  });
+function initBlogFilters(){
+ const buttons=[...document.querySelectorAll('.filter-btn')], cards=[...document.querySelectorAll('.blog-card')];
+ for(const button of buttons){button.setAttribute('aria-pressed',String(button.classList.contains('active')));button.addEventListener('click',()=>{
+  const filter=button.dataset.filter;for(const b of buttons){b.classList.toggle('active',b===button);b.setAttribute('aria-pressed',String(b===button))}
+  for(const c of cards)c.hidden=filter!=='all'&&c.dataset.category!==filter;
+ })}
 }
-
-/* -------------------------------------------------------------
-   2. Navbar & Mobile Menu Navigation
-------------------------------------------------------------- */
-function initNavbar() {
-  const navbar = document.querySelector('.navbar');
-  const hamburger = document.querySelector('.hamburger');
-  const navMenu = document.querySelector('.nav-menu');
-
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 30) {
-      navbar?.classList.add('scrolled');
-    } else {
-      navbar?.classList.remove('scrolled');
-    }
-  });
-
-  hamburger?.addEventListener('click', () => {
-    navMenu?.classList.toggle('active');
-    hamburger.classList.toggle('active');
-  });
-
-  // Set active menu item based on current page URL
-  const currentPath = window.location.pathname.split('/').pop() || 'index.html';
-  document.querySelectorAll('.nav-link').forEach(link => {
-    const href = link.getAttribute('href');
-    if (href === currentPath || (currentPath === '' && href === 'index.html')) {
-      link.classList.add('active');
-    } else {
-      link.classList.remove('active');
-    }
-  });
-}
-
-/* -------------------------------------------------------------
-   3. Terminal Typewriter Animation (Hero Shell Prompt)
-------------------------------------------------------------- */
-function initTypewriter() {
-  const terminalElement = document.getElementById('terminal-content');
-  if (!terminalElement) return;
-
-  const sequence = [
-    { type: 'cmd', text: '$ whoami' },
-    { type: 'output', text: 'Nafees Nazar' },
-    { type: 'cmd', text: '$ cat mission.txt' },
-    { type: 'output', text: 'Aspiring SOC Analyst & Security Researcher' },
-    { type: 'cmd', text: '$ echo $STATUS' },
-    { type: 'output-highlight', text: 'ACTIVELY LEARNING' }
-  ];
-
-  let seqIndex = 0;
-
-  function typeNext() {
-    if (seqIndex >= sequence.length) return;
-
-    const item = sequence[seqIndex];
-    const lineDiv = document.createElement('div');
-    lineDiv.className = 'terminal-line';
-
-    if (item.type === 'cmd') {
-      lineDiv.innerHTML = `<span class="terminal-prompt">lone@operator:~$</span> <span class="terminal-cmd"></span><span class="cursor"></span>`;
-      terminalElement.appendChild(lineDiv);
-      const cmdSpan = lineDiv.querySelector('.terminal-cmd');
-      const cursor = lineDiv.querySelector('.cursor');
-      const textToType = item.text.replace('$ ', '');
-
-      let charIndex = 0;
-      const typeInterval = setInterval(() => {
-        if (charIndex < textToType.length) {
-          cmdSpan.textContent += textToType.charAt(charIndex);
-          charIndex++;
-        } else {
-          clearInterval(typeInterval);
-          cursor.remove();
-          seqIndex++;
-          setTimeout(typeNext, 400);
-        }
-      }, 65);
-    } else {
-      const isHighlight = item.type === 'output-highlight';
-      lineDiv.innerHTML = `<div class="terminal-output ${isHighlight ? 'terminal-output-highlight' : ''}">${item.text}</div>`;
-      terminalElement.appendChild(lineDiv);
-      seqIndex++;
-      setTimeout(typeNext, 500);
-    }
-  }
-
-  typeNext();
-}
-
-/* -------------------------------------------------------------
-   4. Intersection Observer Scroll Animations
-------------------------------------------------------------- */
-function initScrollAnimations() {
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-      }
-    });
-  }, {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-  });
-
-  document.querySelectorAll('.fade-in, .glass-card, .section-title').forEach(el => {
-    el.classList.add('fade-in');
-    observer.observe(el);
-  });
-}
-
-/* -------------------------------------------------------------
-   5. Blog Filter Buttons (blog.html)
-------------------------------------------------------------- */
-function initBlogFilters() {
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const blogCards = document.querySelectorAll('.blog-card');
-
-  if (!filterBtns.length) return;
-
-  filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      filterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      const filter = btn.getAttribute('data-filter');
-
-      blogCards.forEach(card => {
-        const category = card.getAttribute('data-category');
-        if (filter === 'all' || category === filter) {
-          card.style.display = 'flex';
-          setTimeout(() => {
-            card.style.opacity = '1';
-            card.style.transform = 'translateY(0)';
-          }, 50);
-        } else {
-          card.style.opacity = '0';
-          card.style.transform = 'translateY(20px)';
-          setTimeout(() => {
-            card.style.display = 'none';
-          }, 200);
-        }
-      });
-    });
-  });
-}
-
 function initArticleLikeButton() {
   const articleLikeBtn = document.querySelector('.article-footer-actions .like-btn');
   if (!articleLikeBtn) return;
@@ -386,6 +128,7 @@ const blogPostsData = {
 };
 
 function initBlogModals() {
+  if(!document.querySelector('[data-post-id]'))return;
   const modalOverlay = document.createElement('div');
   modalOverlay.className = 'modal-overlay';
   modalOverlay.innerHTML = `
@@ -430,3 +173,15 @@ function initBlogModals() {
     });
   });
 }
+
+
+function initOptionalGifs(){
+ document.querySelectorAll('[data-gif-control]').forEach(button=>button.addEventListener('click',()=>{
+  const image=document.getElementById(button.dataset.gifControl); if(!image)return;
+  const playing=button.getAttribute('aria-pressed')==='true';
+  if(playing){image.hidden=true;image.removeAttribute('src');button.textContent='Play illustration';}
+  else{image.src=image.dataset.src;image.hidden=false;button.textContent='Stop illustration';}
+  button.setAttribute('aria-pressed',String(!playing));
+ }));
+}
+document.addEventListener('DOMContentLoaded',()=>{initBlogFilters();initBlogModals();initArticleLikeButton();initOptionalGifs();});
